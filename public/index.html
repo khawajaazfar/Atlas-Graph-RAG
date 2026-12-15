@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atlas · GraphRAG</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/globals.css">
+<script type="module" src="/app.js"></script>
+</head><body><div id="atlas"><header><div class="bar">
+  <div class="brand"><img src="/favicon.svg" alt="" width="38" height="38">Atlas</div><span class="division"></span><span class="subbrand">GraphRAG</span>
+  <div class="spacer"></div>
+  <button id="help" class="icon" aria-label="About GraphRAG" title="About GraphRAG"><i data-i="help"></i></button>
+  <button id="connect"><i data-i="key"></i><span>Connect Groq</span></button>
+  <button id="upload" class="primary"><i data-i="upload"></i>Upload PDF</button>
+  <input id="file" type="file" accept="application/pdf,.pdf" hidden>
+</div></header>
+<main>
+ <section id="document">
+   <div class="docIcon"><i data-i="file"></i></div>
+   <div class="filemeta"><div class="filename"><h1 id="name">Polar research network.pdf</h1><span id="badge">Sample</span></div>
+     <div id="stats">Reading document…</div></div>
+   <div class="spacer"></div>
+   <button class="text" id="restore" hidden>Load sample</button>
+   <a href="/polar-network.pdf" id="view" target="_blank" rel="noopener"><i data-i="book"></i>View PDF</a>
+ </section>
+ <div id="notice" role="status" hidden></div>
+ <div class="workspace">
+  <section id="map">
+   <div class="mapTop"><h2>Knowledge graph</h2><div class="spacer"></div>
+    <label class="finder"><i data-i="search"></i><input id="find" placeholder="Find a node" aria-label="Find a node" maxlength="80" type="search" autocomplete="off"></label>
+    <div id="matches" hidden></div>
+    <button id="expand" class="icon" aria-label="Expand graph" title="Expand or restore graph"><i data-i="expand"></i></button>
+   </div>
+   <div id="canvas">
+    <svg id="graph" viewBox="0 0 800 520" aria-label="Document relationships" xmlns="http://www.w3.org/2000/svg"><g id="drawing"></g></svg>
+    <div id="zoom"><button class="icon" title="Zoom in" aria-label="Zoom in" id="plus"><i data-i="plus"></i></button><button class="icon" id="minus" title="Zoom out" aria-label="Zoom out"><i data-i="minus"></i></button><button class="icon" id="fit" title="Reset view" aria-label="Reset view"><i data-i="fit"></i></button></div>
+    <div class="mapCaption" id="caption">Select a node to see its sources</div>
+   </div>
+   <div class="legend" id="legend"></div>
+  </section>
+  <section id="panel">
+   <div class="panelTitle"><span class="symbol"><i data-i="spark"></i></span><h2 id="panelName">Ask the graph</h2><div class="spacer"></div><button id="reset" hidden class="text"><i data-i="close"></i>Clear</button></div>
+   <div id="start">
+    <p>Trace connections across pages and check the evidence behind each link.</p>
+   </div>
+   <form id="ask">
+     <textarea placeholder="Ask a question about this PDF…" aria-label="Question about the PDF" maxlength="650" id="q" required></textarea>
+     <div class="depth"><label>Search depth</label><div class="options" role="group" aria-label="Search depth">
+       <button type="button" data-depth="1" aria-pressed="false">1 hop</button><button type="button" data-depth="2" aria-pressed="false">2 hops</button><button type="button" data-depth="3" aria-pressed="true">3 hops</button>
+     </div></div>
+     <button type="submit" class="primary" id="go"><i data-i="network"></i><span>Find connections</span></button>
+   </form>
+   <div id="examples"><h3>Suggested questions</h3><div id="suggest"></div></div>
+   <div id="results" aria-live="polite" hidden></div>
+  </section>
+ </div>
+ <footer><span><i data-i="lock"></i>PDF processing stays in your browser.</span><button id="export" class="text"><i data-i="download"></i>Export graph</button></footer>
+</main>
+<dialog id="settings">
+ <div class="panelTitle"><h2>Groq settings</h2><div class="spacer"></div><button class="icon dismiss" aria-label="Close settings"><i data-i="close"></i></button></div>
+ <p>Explore the graph without a key. To get a written answer, connect Groq. Each request sends your question and up to three excerpts.</p>
+ <form id="keys" autocomplete="off">
+  <label for="key">Groq API key</label><input id="key" type="password" autocomplete="off" required maxlength="240" placeholder="gsk_…">
+  <small>Encrypted in this browser for 12 hours. <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer">Get a key</a></small>
+  <button class="primary" type="submit" id="verify">Connect Groq</button>
+ </form>
+ <div id="linked" hidden><strong>Groq connected</strong><button id="remove">Remove key</button></div>
+ <div role="status" id="feedback"></div>
+ <label for="model">Answer model</label>
+ <select id="model"><option value="openai/gpt-oss-20b">GPT-OSS 20B</option><option value="openai/gpt-oss-120b">GPT-OSS 120B</option><option value="llama-3.3-70b-versatile">Llama 3.3 70B</option></select>
+ <label class="check"><input type="checkbox" id="generate" disabled>Generate answers with Groq</label>
+ <button class="dismiss primary">Done</button>
+</dialog>
+<dialog id="about">
+ <div class="panelTitle"><h2>How Atlas works</h2><div class="spacer"></div><button class="icon dismiss" aria-label="Close help"><i data-i="close"></i></button></div>
+ <p><b>Nodes</b> represent names and recurring terms. A line means two terms occur in the same sentence or text window. Read the passage before inferring a relationship.</p>
+ <p><b>Hops</b> are steps along those lines. A three-hop search can connect two entities through two intermediate nodes. Questions with two recognized names use the first two as endpoints.</p>
+ <p><b>GraphRAG</b> prioritizes passages that support the path. It also uses keyword scores and the nearby nodes to find more evidence. Open the keyword comparison to see what text search alone retrieves.</p>
+ <p>Upload a text-based PDF up to 32 MB and 650 pages. Scans need OCR. Graph labels and categories are estimates. Large graphs show a subset. Use Find a node to explore the rest.</p>
+ <button class="dismiss primary">Got it</button>
+</dialog>
+</div></body></html>
