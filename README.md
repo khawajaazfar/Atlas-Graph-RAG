@@ -68,6 +68,3 @@ Open http://localhost:3000 in a current browser. The preview uses an ephemeral s
 
 The graph is built in `public/graph.js` and rendered in `public/map.js`. Names and topic labels are heuristic. Connections show shared text windows, not necessarily formal relationships. The bundled sample uses fixed coordinates with edges extracted from its PDF.
 
-## Credits
-
-Built from Atlas with [PDF.js](https://github.com/mozilla/pdf.js) and [Groq](https://console.groq.com/docs). The original retrieval comparison was inspired by [Hybrid-RAG](https://github.com/sufyan26053/Hybrid-RAG).
